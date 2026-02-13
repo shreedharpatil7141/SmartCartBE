@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard — SmartCart{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Quick overview of inventory</p>
+  </div>
+</section>
+
+{# --- Safe defaults (won't crash) --- #}
+{% set total_products = total_products|default(0) %}
+{% set low_stock_count = low_stock_count|default(0) %}
+{% set orders_today = orders_today|default(0) %}
+{% set low_stock_items = low_stock_items|default([]) %}
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-label">Total Products</div>
+    <div class="kpi-value">{{ total_products }}</div>
+  </div>
+
+  <div class="kpi">
+    <div class="kpi-label">Low Stock (≤ 5)</div>
+    <div class="kpi-value">{{ low_stock_count }}</div>
+  </div>
+
+  <div class="kpi">
+    <div class="kpi-label">Orders Today</div>
+    <div class="kpi-value">{{ orders_today }}</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2>Stock Status</h2>
+      <span class="pill">Simple graph</span>
+    </div>
+
+    {% set normal = (total_products - low_stock_count) if (total_products|int) >= (low_stock_count|int) else 0 %}
+    {% set total = total_products if total_products|int > 0 else 1 %}
+    {% set w_ok = (normal * 100 / total) %}
+    {% set w_low = (low_stock_count * 100 / total) %}
+
+    <div class="bar-legend">
+      <span><i class="dot ok"></i> Normal Stock</span>
+      <span><i class="dot warn"></i> Low Stock</span>
+    </div>
+
+    <div class="bar-wrap">
+      <div class="bar">
+        <div class="bar-ok" style="width: {{ '%.2f'|format(w_ok) }}%"></div>
+        <div class="bar-low" style="width: {{ '%.2f'|format(w_low) }}%"></div>
+      </div>
+
+      <div class="bar-metrics">
+        <div><b>{{ normal }}</b> normal</div>
+        <div><b>{{ low_stock_count }}</b> low</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Low Stock Items</h2>
+      <a class="btn small" href="/admin/products">Open Products</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Barcode</th>
+            <th>Name</th>
+            <th>Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in low_stock_items %}
+          <tr>
+            <td class="mono">{{ p.barcode|default("-") }}</td>
+            <td>{{ p.name|default("-") }}</td>
+            <td><span class="badge warn">{{ p.stock_qty|default(0) }}</span></td>
+          </tr>
+          {% endfor %}
+
+          {% if low_stock_items|length == 0 %}
+          <tr><td colspan="3" class="empty">No low-stock items.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

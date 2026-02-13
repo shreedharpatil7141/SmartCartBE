@@ -1,0 +1,27 @@
+# Core backend
+fastapi
+uvicorn[standard]
+
+# HTTP client
+httpx
+
+# Environment variables
+python-dotenv
+
+# MongoDB + BSON
+pymongo
+
+# JWT authentication
+python-jose[cryptography]
+
+# Password hashing
+passlib[bcrypt]
+
+# Pydantic v2 settings
+pydantic-settings
+
+# Data validation (explicit, avoids version issues)
+pydantic>=2.0
+
+# Multipart/form-data (if you use forms or file upload)
+python-multipart

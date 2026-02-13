@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block title %}Products — SmartCart{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Products</h1>
+    <p class="muted">Search, edit and manage inventory</p>
+  </div>
+
+  <div class="page-actions">
+    <a class="btn primary" href="/admin/products/new">+ Add Product</a>
+  </div>
+</section>
+
+<div class="card">
+  <form class="search" method="get" action="/admin/products">
+    <input name="q" placeholder="Search by name or barcode..." value="{{ q }}" />
+    <button class="btn primary" type="submit">Search</button>
+    <a class="btn" href="/admin/products">Clear</a>
+  </form>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width: 240px;">Barcode</th>
+          <th>Name</th>
+          <th style="width: 120px;">Price</th>
+          <th style="width: 120px;">Stock</th>
+          <th style="width: 200px;">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for p in items %}
+        <tr>
+          <td class="mono">{{ p.barcode }}</td>
+          <td class="cell-strong">{{ p.name }}</td>
+          <td>₹ {{ "%.2f"|format(p.price) }}</td>
+
+          <td>
+            {% if p.stock_qty <= 5 %}
+              <span class="badge warn">{{ p.stock_qty }}</span>
+            {% else %}
+              <span class="badge ok">{{ p.stock_qty }}</span>
+            {% endif %}
+          </td>
+
+          <td>
+            <div class="actions">
+              <a class="btn small" href="/admin/products/{{ p._id }}/edit">Edit</a>
+
+              <form method="post" action="/admin/products/{{ p._id }}/delete"
+                    onsubmit="return confirm('Delete this product?')">
+                <button class="btn small danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+
+        {% if items|length == 0 %}
+          <tr><td colspan="5" class="empty">No products found.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

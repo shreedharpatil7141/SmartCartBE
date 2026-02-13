@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}SmartCart Admin{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ request.url_for('admin_static', path='style.css') }}">
+  <script defer src="{{ request.url_for('admin_static', path='admin.js') }}"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">SmartCart Supermarket</div>
+      <div class="brand-sub">Admin Dashboard</div>
+    </div>
+
+    <nav class="nav">
+      <a class="{% if active=='dashboard' %}active{% endif %}" href="/admin/dashboard">Dashboard</a>
+      <a class="{% if active=='products' %}active{% endif %}" href="/admin/products">Products</a>
+      <a class="{% if active=='add' %}active{% endif %}" href="/admin/products/new">Add Product</a>
+      <a class="{% if active=='orders' %}active{% endif %}" href="/admin/orders">Orders</a>
+      <a class="danger" href="/admin/logout">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">© SmartCart Supermarket</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Payments — SmartCart{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Payments</h1>
+    <p class="muted">Payment records (if you store them separately)</p>
+  </div>
+</section>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width:170px;">Time</th>
+          <th style="width:110px;">Cart</th>
+          <th>User</th>
+          <th style="width:120px;">Total</th>
+          <th style="width:120px;">Mode</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in items|default([]) %}
+        <tr>
+          <td class="mono">{{ p.created_at }}</td>
+          <td class="mono">{{ p.cart_id }}</td>
+          <td>{{ p.user_email|default(p.user_uid|default("-")) }}</td>
+          <td>₹ {{ "%.2f"|format(p.total|float) }}</td>
+          <td><span class="pill">{{ p.payment_mode|default("N/A") }}</span></td>
+        </tr>
+        {% endfor %}
+
+        {% if (items|default([]))|length == 0 %}
+          <tr><td colspan="5" class="empty">No payments yet.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

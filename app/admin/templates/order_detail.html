@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="row" style="align-items:flex-end;">
+  <div>
+    <h1>Order Details</h1>
+    <div class="muted">Order ID: <span class="mono">{{ o.order_id or o._id }}</span></div>
+  </div>
+  <div style="margin-left:auto;">
+    <a class="btn" href="/admin/orders">← Back</a>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px;">
+  <div class="grid-2">
+    <div>
+      <div class="muted">Cart</div>
+      <div class="mono"><b>{{ o.cart_id }}</b></div>
+    </div>
+    <div>
+      <div class="muted">User</div>
+      <div><b>{{ o.user_email or "-" }}</b></div>
+    </div>
+    <div>
+      <div class="muted">Paid At</div>
+      <div class="mono">{{ o.paid_at }}</div>
+    </div>
+    <div>
+      <div class="muted">Payment</div>
+      <div><b>{{ o.payment_mode }}</b> • <span class="badge">{{ o.payment_status }}</span></div>
+    </div>
+  </div>
+
+  <hr class="sep" />
+
+  <h3 style="margin:0 0 10px;">Items</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Barcode</th>
+        <th>Name</th>
+        <th>Unit</th>
+        <th>Qty</th>
+        <th>Line Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for it in items %}
+      <tr>
+        <td class="mono">{{ it.barcode }}</td>
+        <td>{{ it.name }}</td>
+        <td>₹ {{ "%.2f"|format(it.unit_price) }}</td>
+        <td><span class="badge">{{ it.qty }}</span></td>
+        <td><b>₹ {{ "%.2f"|format(it.line_total) }}</b></td>
+      </tr>
+      {% endfor %}
+      {% if items|length == 0 %}
+      <tr><td colspan="5" style="text-align:center; padding:20px;">No items.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+    <div class="total-box">
+      <div class="muted">Total</div>
+      <div class="total-amt">₹ {{ "%.2f"|format(o.total) }}</div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

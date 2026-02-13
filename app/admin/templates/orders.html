@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}Orders — SmartCart{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Orders</h1>
+    <p class="muted">Purchase history (per checkout)</p>
+  </div>
+</section>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width:180px;">Time</th>
+          <th style="width:170px;">Cart</th>
+          <th style="width:110px;">Txn Id</th>
+          <th>User</th>
+          <th style="width:120px;">Total</th>
+          <th style="width:120px;">Mode</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in items|default([]) %}
+        <tr>
+          <td class="mono">{{ o.created_at }}</td>
+          <td class="mono">{{ o.cart_id }}</td>
+          <td class="mono">{{ o.transaction_id|default("-") }}</td>
+          <td>{{ o.user_email|default(o.user_uid|default("-")) }}</td>
+          <td>₹ {{ "%.2f"|format(o.total|float) }}</td>
+          <td><span class="pill">{{ o.payment_mode|default("N/A") }}</span></td>
+        </tr>
+        {% endfor %}
+
+        {% if (items|default([]))|length == 0 %}
+          <tr><td colspan="5" class="empty">No orders yet.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

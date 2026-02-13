@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Admin Login — SmartCart{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Admin Login</h1>
+    <p class="muted">Login to manage products and view orders/payments.</p>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form class="form" method="post" action="/admin/login">
+      <label>
+        <span>Username</span>
+        <input name="username" placeholder="admin" required />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input name="password" type="password" placeholder="••••••••" required />
+      </label>
+
+      <button class="btn primary wide" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
